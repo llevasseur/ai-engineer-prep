@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 930" width="1700" height="930" role="img" aria-labelledby="ttl dsc" style="--f:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif">
+<title id="ttl">CI/CD pipeline: how one commit ships</title>
+<desc id="dsc">Pushes, pull requests, merges, tags, schedules and manual runs all start the same pipeline. Each run passes eight steps: security checks, set up, build, test, code review, deploy to staging, approve release, deploy to production. Artifacts, logs, limits and config run under every step. Incidents become regression tests, required checks and progressive rollouts. Each step names its match in the agent workflow.</desc>
+<style>
+.bg{fill:#ffffff}
+.title{font:700 24px var(--f);fill:#0f172a}
+.sub{font:400 14px var(--f);fill:#475569}
+.sec{font:700 11px var(--f);letter-spacing:.12em;fill:#64748b}
+.h{font:600 16px var(--f);fill:#0f172a}
+.h13{font:600 13.5px var(--f);fill:#0f172a}
+.b{font:400 12px var(--f);fill:#334155}
+.b11{font:400 11.5px var(--f);fill:#475569}
+.an{font:italic 400 11.5px var(--f);fill:#64748b}
+.mono{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#5b21b6}
+.lbl{font:500 11px var(--f);fill:#475569}
+.div{stroke:#e2e8f0;stroke-width:1}
+.chip{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1}
+.chipt{font:500 12px var(--f);fill:#0f172a}
+.bar{fill:#0f172a}
+.bart{font:600 13px var(--f);fill:#ffffff}
+.bars{font:400 12px var(--f);fill:#cbd5e1}
+.call{fill:#f5f3ff;stroke:#ddd6fe;stroke-width:1}
+.c-code{fill:#ffffff;stroke:#94a3b8;stroke-width:1.5}
+.c-llm{fill:#faf8ff;stroke:#8b5cf6;stroke-width:1.5}
+.c-human{fill:#fffcf2;stroke:#f59e0b;stroke-width:1.5}
+.c-guard{fill:#fff7f8;stroke:#f43f5e;stroke-width:1.5}
+.c-plat{fill:#f0fdfa;stroke:#99f6e4;stroke-width:1}
+.c-platc{fill:#ffffff;stroke:#14b8a6;stroke-width:1.5}
+.c-q{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.5}
+.t-code{fill:#e2e8f0}.tt-code{fill:#334155}
+.t-llm{fill:#ede9fe}.tt-llm{fill:#5b21b6}
+.t-human{fill:#fef3c7}.tt-human{fill:#92400e}
+.t-guard{fill:#ffe4e6}.tt-guard{fill:#9f1239}
+.t-plat{fill:#ccfbf1}.tt-plat{fill:#115e59}
+.tag{font:700 10.5px var(--f);letter-spacing:.06em}
+.ln{fill:none;stroke:#94a3b8;stroke-width:1.75}
+.ln-h{fill:none;stroke:#f59e0b;stroke-width:1.75}
+.ln-c{fill:none;stroke:#8b5cf6;stroke-width:1.75}
+.ln-q{fill:none;stroke:#14b8a6;stroke-width:1.75;stroke-dasharray:5 4}
+.m{fill:#94a3b8}.m-h{fill:#f59e0b}.m-c{fill:#8b5cf6}.m-q{fill:#14b8a6}
+.lh{fill:#92400e}.lc{fill:#5b21b6}.lq{fill:#115e59}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0b1020}
+.title,.h,.h13,.chipt{fill:#f1f5f9}
+.sub,.b11,.lbl{fill:#94a3b8}
+.b{fill:#cbd5e1}.an{fill:#94a3b8}.sec{fill:#94a3b8}
+.mono{fill:#c4b5fd}
+.div{stroke:#1e293b}
+.chip{fill:#111827;stroke:#334155}
+.bar{fill:#e2e8f0}.bart{fill:#0b1020}.bars{fill:#334155}
+.call{fill:#1a1733;stroke:#3b2f6b}
+.c-code{fill:#111827;stroke:#64748b}
+.c-llm{fill:#17142e;stroke:#8b5cf6}
+.c-human{fill:#1f1808;stroke:#f59e0b}
+.c-guard{fill:#220d14;stroke:#f43f5e}
+.c-plat{fill:#06201e;stroke:#134e4a}
+.c-platc{fill:#0b1020;stroke:#14b8a6}
+.c-q{fill:#111827;stroke:#334155}
+.t-code{fill:#1e293b}.tt-code{fill:#cbd5e1}
+.t-llm{fill:#2e1f66}.tt-llm{fill:#ddd6fe}
+.t-human{fill:#3d2a05}.tt-human{fill:#fde68a}
+.t-guard{fill:#4c0519}.tt-guard{fill:#fecdd3}
+.t-plat{fill:#134e4a}.tt-plat{fill:#99f6e4}
+.ln{stroke:#64748b}.m{fill:#64748b}
+.lh{fill:#fcd34d}.lc{fill:#c4b5fd}.lq{fill:#5eead4}
+}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-h"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-c"/></marker>
+<marker id="aq" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-q"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".07"/></filter>
+</defs>
+<rect class="bg" width="1700" height="930"/>
+<text x="40" y="50" class="title" text-anchor="start">CI/CD pipeline: how one commit ships</text>
+<text x="40" y="78" class="sub" text-anchor="start">Read left to right. Color shows who does the work. Each ≈ line names the matching part of the agent workflow diagram.</text>
+<text x="40" y="108" class="sec" text-anchor="start">TRIGGERS</text>
+<rect class="chip" x="40" y="118" width="86" height="32" rx="16"/>
+<text x="83.0" y="138.5" class="chipt" text-anchor="middle">git push</text>
+<path class="ln" d="M83.0,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="138" y="118" width="116" height="32" rx="16"/>
+<text x="196.0" y="138.5" class="chipt" text-anchor="middle">Pull request</text>
+<path class="ln" d="M196.0,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="266" y="118" width="123" height="32" rx="16"/>
+<text x="327.5" y="138.5" class="chipt" text-anchor="middle">Merge to main</text>
+<path class="ln" d="M327.5,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="401" y="118" width="108" height="32" rx="16"/>
+<text x="455.0" y="138.5" class="chipt" text-anchor="middle">Release tag</text>
+<path class="ln" d="M455.0,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="521" y="118" width="145" height="32" rx="16"/>
+<text x="593.5" y="138.5" class="chipt" text-anchor="middle">Nightly schedule</text>
+<path class="ln" d="M593.5,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="678" y="118" width="101" height="32" rx="16"/>
+<text x="728.5" y="138.5" class="chipt" text-anchor="middle">Manual run</text>
+<path class="ln" d="M728.5,150 V170" marker-end="url(#a)"/>
+<rect class="bar" x="40" y="172" width="772" height="40" rx="10"/>
+<text x="56" y="197" class="bart" text-anchor="start">CI runner</text>
+<text x="138" y="197" class="bars" text-anchor="start">one YAML pipeline (GitHub Actions, GitLab CI), same jobs for every trigger</text>
+<rect class="call" x="842" y="118" width="820" height="94" rx="12"/>
+<text x="860" y="142" class="b" text-anchor="start">Every run starts from the same event shape, whoever triggers it:</text>
+<text x="860" y="166" class="mono" text-anchor="start">{ event: &quot;pull_request&quot;, repo, sha, branch, actor }</text>
+<text x="860" y="192" class="b11" text-anchor="start">≈ agent: one request schema. Git hosts, cron and a Run button are thin adapters over one pipeline.</text>
+<text x="40" y="258" class="sec" text-anchor="start">ONE RUN</text>
+<path class="ln" d="M150,212 V266" marker-end="url(#a)"/>
+<text x="160" y="246" class="lbl" text-anchor="start">commit</text>
+<rect class="c-guard" x="40" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-guard" x="54" y="284" width="114" height="22" rx="11"/>
+<text x="63" y="299" class="tag tt-guard" text-anchor="start">01 · SECURITY</text>
+<text x="56" y="334" class="h" text-anchor="start">Security checks</text>
+<text x="56" y="358" class="b" text-anchor="start">Secret scan</text>
+<text x="56" y="376" class="b" text-anchor="start">Dependency audit</text>
+<text x="56" y="394" class="b" text-anchor="start">Branch protection</text>
+<line class="div" x1="56" y1="410" x2="204" y2="410"/>
+<text x="56" y="432" class="an" text-anchor="start">≈ agent: input guardrails</text>
+<path class="ln" d="M222,360.0 H243" marker-end="url(#a)"/>
+<rect class="c-code" x="246" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-code" x="260" y="284" width="77" height="22" rx="11"/>
+<text x="269" y="299" class="tag tt-code" text-anchor="start">02 · JOB</text>
+<text x="262" y="334" class="h" text-anchor="start">Set up</text>
+<text x="262" y="358" class="b" text-anchor="start">Clone at the commit SHA</text>
+<text x="262" y="376" class="b" text-anchor="start">Restore the cache</text>
+<text x="262" y="394" class="b" text-anchor="start">Install from lockfile</text>
+<line class="div" x1="262" y1="410" x2="410" y2="410"/>
+<text x="262" y="432" class="an" text-anchor="start">≈ agent: gather context</text>
+<path class="ln" d="M428,360.0 H449" marker-end="url(#a)"/>
+<rect class="c-code" x="452" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-code" x="466" y="284" width="77" height="22" rx="11"/>
+<text x="475" y="299" class="tag tt-code" text-anchor="start">03 · JOB</text>
+<text x="468" y="334" class="h" text-anchor="start">Build</text>
+<text x="468" y="358" class="b" text-anchor="start">Compile and bundle</text>
+<text x="468" y="376" class="b" text-anchor="start">Docker image tagged</text>
+<text x="468" y="394" class="b" text-anchor="start">with the commit SHA</text>
+<line class="div" x1="468" y1="410" x2="616" y2="410"/>
+<text x="468" y="432" class="an" text-anchor="start">≈ agent: draft the change</text>
+<path class="ln" d="M634,360.0 H655" marker-end="url(#a)"/>
+<rect class="c-code" x="658" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-code" x="672" y="284" width="77" height="22" rx="11"/>
+<text x="681" y="299" class="tag tt-code" text-anchor="start">04 · JOB</text>
+<text x="674" y="334" class="h" text-anchor="start">Test</text>
+<text x="674" y="358" class="b" text-anchor="start">Unit, integration, e2e</text>
+<text x="674" y="376" class="b" text-anchor="start">Lint and type checks</text>
+<text x="674" y="394" class="b" text-anchor="start">Coverage threshold</text>
+<line class="div" x1="674" y1="410" x2="822" y2="410"/>
+<text x="674" y="432" class="an" text-anchor="start">≈ agent: validate</text>
+<path class="ln" d="M840,360.0 H861" marker-end="url(#a)"/>
+<rect class="c-human" x="864" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-human" x="878" y="284" width="92" height="22" rx="11"/>
+<text x="887" y="299" class="tag tt-human" text-anchor="start">05 · HUMAN</text>
+<text x="880" y="334" class="h" text-anchor="start">Code review</text>
+<text x="880" y="358" class="b" text-anchor="start">Approve or request</text>
+<text x="880" y="376" class="b" text-anchor="start">changes on the PR</text>
+<text x="880" y="394" class="b" text-anchor="start">Merge needs green CI</text>
+<line class="div" x1="880" y1="410" x2="1028" y2="410"/>
+<text x="880" y="432" class="an" text-anchor="start">≈ agent: review result</text>
+<path class="ln" d="M1046,360.0 H1067" marker-end="url(#a)"/>
+<rect class="c-llm" x="1070" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-llm" x="1084" y="284" width="99" height="22" rx="11"/>
+<text x="1093" y="299" class="tag tt-llm" text-anchor="start">06 · DEPLOY</text>
+<text x="1086" y="334" class="h" text-anchor="start">Deploy to staging</text>
+<text x="1086" y="358" class="b" text-anchor="start">Same artifact as prod</text>
+<text x="1086" y="376" class="b" text-anchor="start">Run DB migrations</text>
+<text x="1086" y="394" class="b" text-anchor="start">Smoke tests</text>
+<line class="div" x1="1086" y1="410" x2="1234" y2="410"/>
+<text x="1086" y="432" class="an" text-anchor="start">≈ agent: sandboxed run</text>
+<path class="ln" d="M1252,360.0 H1273" marker-end="url(#a)"/>
+<rect class="c-human" x="1276" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-human" x="1290" y="284" width="92" height="22" rx="11"/>
+<text x="1299" y="299" class="tag tt-human" text-anchor="start">07 · HUMAN</text>
+<text x="1292" y="334" class="h" text-anchor="start">Approve release</text>
+<text x="1292" y="358" class="b" text-anchor="start">Release manager or</text>
+<text x="1292" y="376" class="b" text-anchor="start">environment gate</text>
+<text x="1292" y="394" class="b" text-anchor="start">Run pauses here</text>
+<line class="div" x1="1292" y1="410" x2="1440" y2="410"/>
+<text x="1292" y="432" class="an" text-anchor="start">≈ agent: approve plan</text>
+<path class="ln" d="M1458,360.0 H1479" marker-end="url(#a)"/>
+<rect class="c-llm" x="1482" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-llm" x="1496" y="284" width="99" height="22" rx="11"/>
+<text x="1505" y="299" class="tag tt-llm" text-anchor="start">08 · DEPLOY</text>
+<text x="1498" y="334" class="h" text-anchor="start">Deploy to prod</text>
+<text x="1498" y="358" class="b" text-anchor="start">Canary: 5% of traffic,</text>
+<text x="1498" y="376" class="b" text-anchor="start">then 100%</text>
+<text x="1498" y="394" class="b" text-anchor="start">Auto rollback on errors</text>
+<line class="div" x1="1498" y1="410" x2="1646" y2="410"/>
+<text x="1498" y="432" class="an" text-anchor="start">≈ agent: ship</text>
+<path class="ln" d="M748,452 V486 H150 V456" marker-end="url(#a)"/>
+<text x="449.0" y="502" class="lbl" text-anchor="middle">fail: push a fix, pipeline reruns</text>
+<path class="ln-h" d="M954,452 V524 H110 V456" marker-end="url(#ah)"/>
+<text x="532.0" y="540" class="lbl lh" text-anchor="middle">changes requested: new commit</text>
+<text x="40" y="580" class="sec" text-anchor="start">UNDER EVERY STEP</text>
+<rect class="c-plat" x="40" y="590" width="1622" height="128" rx="16"/>
+<rect class="c-platc" x="56.0" y="606" width="385.5" height="96" rx="12"/>
+<text x="72.0" y="630" class="h13" text-anchor="start">Artifacts and run history</text>
+<text x="72.0" y="650" class="b11" text-anchor="start">Build once, deploy the same image everywhere.</text>
+<text x="72.0" y="666" class="b11" text-anchor="start">Every run is stored and can be re-run.</text>
+<text x="72.0" y="690" class="an" text-anchor="start">≈ agent: durable state</text>
+<rect class="c-platc" x="457.5" y="606" width="385.5" height="96" rx="12"/>
+<text x="473.5" y="630" class="h13" text-anchor="start">Logs and audit</text>
+<text x="473.5" y="650" class="b11" text-anchor="start">Job logs, test reports, who approved each deploy.</text>
+<text x="473.5" y="666" class="b11" text-anchor="start">DORA metrics: lead time, change failure rate.</text>
+<text x="473.5" y="690" class="an" text-anchor="start">≈ agent: traces and audit log</text>
+<rect class="c-platc" x="859.0" y="606" width="385.5" height="96" rx="12"/>
+<text x="875.0" y="630" class="h13" text-anchor="start">Limits and cost</text>
+<text x="875.0" y="650" class="b11" text-anchor="start">Job timeouts and concurrency caps. Runner minutes</text>
+<text x="875.0" y="666" class="b11" text-anchor="start">are billed by usage, like model tokens.</text>
+<text x="875.0" y="690" class="an" text-anchor="start">≈ agent: limits and cost</text>
+<rect class="c-platc" x="1260.5" y="606" width="385.5" height="96" rx="12"/>
+<text x="1276.5" y="630" class="h13" text-anchor="start">Config and secrets</text>
+<text x="1276.5" y="650" class="b11" text-anchor="start">Per-environment config and a secrets vault.</text>
+<text x="1276.5" y="666" class="b11" text-anchor="start">Pick runner size by config, not code.</text>
+<text x="1276.5" y="690" class="an" text-anchor="start">≈ agent: model router</text>
+<text x="40" y="748" class="sec" text-anchor="start">GETTING BETTER OVER TIME  ·  ≈ agent: production traces become evals, and evals are a required check</text>
+<rect class="c-q" x="40" y="760" width="360" height="58" rx="12"/>
+<text x="56" y="784" class="h13" text-anchor="start">Incidents</text>
+<text x="56" y="803" class="b11" text-anchor="start">Postmortems and flaky-test reports</text>
+<path class="ln-q" d="M404,789 H444" marker-end="url(#aq)"/>
+<rect class="c-q" x="448" y="760" width="360" height="58" rx="12"/>
+<text x="464" y="784" class="h13" text-anchor="start">Regression tests</text>
+<text x="464" y="803" class="b11" text-anchor="start">Each bug gets a test that fails without the fix</text>
+<path class="ln-q" d="M812,789 H852" marker-end="url(#aq)"/>
+<rect class="c-q" x="856" y="760" width="360" height="58" rx="12"/>
+<text x="872" y="784" class="h13" text-anchor="start">Required checks</text>
+<text x="872" y="803" class="b11" text-anchor="start">Branch protection blocks merge until they pass</text>
+<path class="ln-q" d="M1220,789 H1260" marker-end="url(#aq)"/>
+<rect class="c-q" x="1264" y="760" width="360" height="58" rx="12"/>
+<text x="1280" y="784" class="h13" text-anchor="start">Progressive rollout</text>
+<text x="1280" y="803" class="b11" text-anchor="start">Canary and flags; compare error rates first</text>
+<path class="ln-q" d="M1444.0,820 V846 H220.0 V824" marker-end="url(#aq)"/>
+<text x="832.0" y="842" class="lbl lq" text-anchor="middle">what breaks in production becomes the next test</text>
+<text x="40" y="904" class="sec" text-anchor="start">KEY</text>
+<rect class="t-code" x="90" y="891" width="26" height="16" rx="8"/>
+<text x="124" y="904" class="b" text-anchor="start">Scripted job</text>
+<rect class="t-llm" x="247" y="891" width="26" height="16" rx="8"/>
+<text x="281" y="904" class="b" text-anchor="start">Deploy: changes a live system</text>
+<rect class="t-human" x="521" y="891" width="26" height="16" rx="8"/>
+<text x="555" y="904" class="b" text-anchor="start">Human gate</text>
+<rect class="t-guard" x="664" y="891" width="26" height="16" rx="8"/>
+<text x="698" y="904" class="b" text-anchor="start">Security check</text>
+<rect class="t-plat" x="835" y="891" width="26" height="16" rx="8"/>
+<text x="869" y="904" class="b" text-anchor="start">Platform</text>
+<text x="974" y="904" class="an" text-anchor="start">Every job has a timeout and a retry limit. Then it fails and a person looks.</text>
+</svg>

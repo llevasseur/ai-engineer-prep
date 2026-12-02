@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 930" width="1700" height="930" role="img" aria-labelledby="ttl dsc" style="--f:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif">
+<title id="ttl">React app: how one user interaction runs</title>
+<desc id="dsc">Events from clicks, inputs, routes, sockets and timers go through one event handler and become one dispatch. Each interaction passes eight steps: validate input, update state, render, reconcile, commit, browser paint, run effects, user sees the result. A state store, dev tools, performance budgets and feature flags run under every step. Real-user errors feed tests, a CI gate and A/B tests. Each step names its match in the agent workflow.</desc>
+<style>
+.bg{fill:#ffffff}
+.title{font:700 24px var(--f);fill:#0f172a}
+.sub{font:400 14px var(--f);fill:#475569}
+.sec{font:700 11px var(--f);letter-spacing:.12em;fill:#64748b}
+.h{font:600 16px var(--f);fill:#0f172a}
+.h13{font:600 13.5px var(--f);fill:#0f172a}
+.b{font:400 12px var(--f);fill:#334155}
+.b11{font:400 11.5px var(--f);fill:#475569}
+.an{font:italic 400 11.5px var(--f);fill:#64748b}
+.mono{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#5b21b6}
+.lbl{font:500 11px var(--f);fill:#475569}
+.div{stroke:#e2e8f0;stroke-width:1}
+.chip{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1}
+.chipt{font:500 12px var(--f);fill:#0f172a}
+.bar{fill:#0f172a}
+.bart{font:600 13px var(--f);fill:#ffffff}
+.bars{font:400 12px var(--f);fill:#cbd5e1}
+.call{fill:#f5f3ff;stroke:#ddd6fe;stroke-width:1}
+.c-code{fill:#ffffff;stroke:#94a3b8;stroke-width:1.5}
+.c-llm{fill:#faf8ff;stroke:#8b5cf6;stroke-width:1.5}
+.c-human{fill:#fffcf2;stroke:#f59e0b;stroke-width:1.5}
+.c-guard{fill:#fff7f8;stroke:#f43f5e;stroke-width:1.5}
+.c-plat{fill:#f0fdfa;stroke:#99f6e4;stroke-width:1}
+.c-platc{fill:#ffffff;stroke:#14b8a6;stroke-width:1.5}
+.c-q{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.5}
+.t-code{fill:#e2e8f0}.tt-code{fill:#334155}
+.t-llm{fill:#ede9fe}.tt-llm{fill:#5b21b6}
+.t-human{fill:#fef3c7}.tt-human{fill:#92400e}
+.t-guard{fill:#ffe4e6}.tt-guard{fill:#9f1239}
+.t-plat{fill:#ccfbf1}.tt-plat{fill:#115e59}
+.tag{font:700 10.5px var(--f);letter-spacing:.06em}
+.ln{fill:none;stroke:#94a3b8;stroke-width:1.75}
+.ln-h{fill:none;stroke:#f59e0b;stroke-width:1.75}
+.ln-c{fill:none;stroke:#8b5cf6;stroke-width:1.75}
+.ln-q{fill:none;stroke:#14b8a6;stroke-width:1.75;stroke-dasharray:5 4}
+.m{fill:#94a3b8}.m-h{fill:#f59e0b}.m-c{fill:#8b5cf6}.m-q{fill:#14b8a6}
+.lh{fill:#92400e}.lc{fill:#5b21b6}.lq{fill:#115e59}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0b1020}
+.title,.h,.h13,.chipt{fill:#f1f5f9}
+.sub,.b11,.lbl{fill:#94a3b8}
+.b{fill:#cbd5e1}.an{fill:#94a3b8}.sec{fill:#94a3b8}
+.mono{fill:#c4b5fd}
+.div{stroke:#1e293b}
+.chip{fill:#111827;stroke:#334155}
+.bar{fill:#e2e8f0}.bart{fill:#0b1020}.bars{fill:#334155}
+.call{fill:#1a1733;stroke:#3b2f6b}
+.c-code{fill:#111827;stroke:#64748b}
+.c-llm{fill:#17142e;stroke:#8b5cf6}
+.c-human{fill:#1f1808;stroke:#f59e0b}
+.c-guard{fill:#220d14;stroke:#f43f5e}
+.c-plat{fill:#06201e;stroke:#134e4a}
+.c-platc{fill:#0b1020;stroke:#14b8a6}
+.c-q{fill:#111827;stroke:#334155}
+.t-code{fill:#1e293b}.tt-code{fill:#cbd5e1}
+.t-llm{fill:#2e1f66}.tt-llm{fill:#ddd6fe}
+.t-human{fill:#3d2a05}.tt-human{fill:#fde68a}
+.t-guard{fill:#4c0519}.tt-guard{fill:#fecdd3}
+.t-plat{fill:#134e4a}.tt-plat{fill:#99f6e4}
+.ln{stroke:#64748b}.m{fill:#64748b}
+.lh{fill:#fcd34d}.lc{fill:#c4b5fd}.lq{fill:#5eead4}
+}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-h"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-c"/></marker>
+<marker id="aq" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-q"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".07"/></filter>
+</defs>
+<rect class="bg" width="1700" height="930"/>
+<text x="40" y="50" class="title" text-anchor="start">React app: how one user interaction runs</text>
+<text x="40" y="78" class="sub" text-anchor="start">Read left to right. Color shows who does the work. Each ≈ line names the matching part of the agent workflow diagram.</text>
+<text x="40" y="108" class="sec" text-anchor="start">ENTRY POINTS</text>
+<rect class="chip" x="40" y="118" width="64" height="32" rx="16"/>
+<text x="72.0" y="138.5" class="chipt" text-anchor="middle">Click</text>
+<path class="ln" d="M72.0,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="116" y="118" width="101" height="32" rx="16"/>
+<text x="166.5" y="138.5" class="chipt" text-anchor="middle">Form input</text>
+<path class="ln" d="M166.5,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="229" y="118" width="116" height="32" rx="16"/>
+<text x="287.0" y="138.5" class="chipt" text-anchor="middle">Route change</text>
+<path class="ln" d="M287.0,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="357" y="118" width="130" height="32" rx="16"/>
+<text x="422.0" y="138.5" class="chipt" text-anchor="middle">WebSocket push</text>
+<path class="ln" d="M422.0,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="499" y="118" width="64" height="32" rx="16"/>
+<text x="531.0" y="138.5" class="chipt" text-anchor="middle">Timer</text>
+<path class="ln" d="M531.0,150 V170" marker-end="url(#a)"/>
+<rect class="chip" x="575" y="118" width="189" height="32" rx="16"/>
+<text x="669.5" y="138.5" class="chipt" text-anchor="middle">Parent props / context</text>
+<path class="ln" d="M669.5,150 V170" marker-end="url(#a)"/>
+<rect class="bar" x="40" y="172" width="772" height="40" rx="10"/>
+<text x="56" y="197" class="bart" text-anchor="start">Event handler</text>
+<text x="169" y="197" class="bars" text-anchor="start">one function per event; every change goes through setState or dispatch</text>
+<rect class="call" x="842" y="118" width="820" height="94" rx="12"/>
+<text x="860" y="142" class="b" text-anchor="start">Every state change has the same shape, whoever triggers it:</text>
+<text x="860" y="166" class="mono" text-anchor="start">dispatch({ type: &quot;cart/add&quot;, payload: { id, qty } })</text>
+<text x="860" y="192" class="b11" text-anchor="start">≈ agent: one request schema. A click, a socket message and a timer all end in the same dispatch.</text>
+<text x="40" y="258" class="sec" text-anchor="start">ONE RUN</text>
+<path class="ln" d="M150,212 V266" marker-end="url(#a)"/>
+<text x="160" y="246" class="lbl" text-anchor="start">event</text>
+<rect class="c-guard" x="40" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-guard" x="54" y="284" width="122" height="22" rx="11"/>
+<text x="63" y="299" class="tag tt-guard" text-anchor="start">01 · GUARDRAIL</text>
+<text x="56" y="334" class="h" text-anchor="start">Validate input</text>
+<text x="56" y="358" class="b" text-anchor="start">Schema check (zod)</text>
+<text x="56" y="376" class="b" text-anchor="start">Required fields, types</text>
+<text x="56" y="394" class="b" text-anchor="start">Never trust user HTML</text>
+<line class="div" x1="56" y1="410" x2="204" y2="410"/>
+<text x="56" y="432" class="an" text-anchor="start">≈ agent: input guardrails</text>
+<path class="ln" d="M222,360.0 H243" marker-end="url(#a)"/>
+<rect class="c-code" x="246" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-code" x="260" y="284" width="122" height="22" rx="11"/>
+<text x="269" y="299" class="tag tt-code" text-anchor="start">02 · YOUR CODE</text>
+<text x="262" y="334" class="h" text-anchor="start">Update state</text>
+<text x="262" y="358" class="b" text-anchor="start">Reducer returns the</text>
+<text x="262" y="376" class="b" text-anchor="start">next state: pure,</text>
+<text x="262" y="394" class="b" text-anchor="start">no side effects</text>
+<line class="div" x1="262" y1="410" x2="410" y2="410"/>
+<text x="262" y="432" class="an" text-anchor="start">≈ agent: event log</text>
+<path class="ln" d="M428,360.0 H449" marker-end="url(#a)"/>
+<rect class="c-llm" x="452" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-llm" x="466" y="284" width="92" height="22" rx="11"/>
+<text x="475" y="299" class="tag tt-llm" text-anchor="start">03 · REACT</text>
+<text x="468" y="334" class="h" text-anchor="start">Render</text>
+<text x="468" y="358" class="b" text-anchor="start">Components return JSX</text>
+<text x="468" y="376" class="b" text-anchor="start">for the new state</text>
+<text x="468" y="394" class="b" text-anchor="start">A description, not DOM</text>
+<line class="div" x1="468" y1="410" x2="616" y2="410"/>
+<text x="468" y="432" class="an" text-anchor="start">≈ agent: model writes plan</text>
+<path class="ln" d="M634,360.0 H655" marker-end="url(#a)"/>
+<rect class="c-llm" x="658" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-llm" x="672" y="284" width="92" height="22" rx="11"/>
+<text x="681" y="299" class="tag tt-llm" text-anchor="start">04 · REACT</text>
+<text x="674" y="334" class="h" text-anchor="start">Reconcile</text>
+<text x="674" y="358" class="b" text-anchor="start">Diff new tree vs. old</text>
+<text x="674" y="376" class="b" text-anchor="start">Find the smallest set</text>
+<text x="674" y="394" class="b" text-anchor="start">of DOM changes</text>
+<line class="div" x1="674" y1="410" x2="822" y2="410"/>
+<text x="674" y="432" class="an" text-anchor="start">≈ agent: choose tool calls</text>
+<path class="ln" d="M840,360.0 H861" marker-end="url(#a)"/>
+<rect class="c-llm" x="864" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-llm" x="878" y="284" width="92" height="22" rx="11"/>
+<text x="887" y="299" class="tag tt-llm" text-anchor="start">05 · REACT</text>
+<text x="880" y="334" class="h" text-anchor="start">Commit</text>
+<text x="880" y="358" class="b" text-anchor="start">Apply changes to the</text>
+<text x="880" y="376" class="b" text-anchor="start">real DOM in one batch</text>
+<text x="880" y="394" class="b" text-anchor="start">Refs attach here</text>
+<line class="div" x1="880" y1="410" x2="1028" y2="410"/>
+<text x="880" y="432" class="an" text-anchor="start">≈ agent: execute</text>
+<path class="ln" d="M1046,360.0 H1067" marker-end="url(#a)"/>
+<rect class="c-platc" x="1070" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-plat" x="1084" y="284" width="107" height="22" rx="11"/>
+<text x="1093" y="299" class="tag tt-plat" text-anchor="start">06 · BROWSER</text>
+<text x="1086" y="334" class="h" text-anchor="start">Paint</text>
+<text x="1086" y="358" class="b" text-anchor="start">Layout and paint</text>
+<text x="1086" y="376" class="b" text-anchor="start">Screen updates</text>
+<text x="1086" y="394" class="b" text-anchor="start">Budget: 16 ms a frame</text>
+<line class="div" x1="1086" y1="410" x2="1234" y2="410"/>
+<text x="1086" y="432" class="an" text-anchor="start">≈ agent: result is visible</text>
+<path class="ln" d="M1252,360.0 H1273" marker-end="url(#a)"/>
+<rect class="c-code" x="1276" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-code" x="1290" y="284" width="122" height="22" rx="11"/>
+<text x="1299" y="299" class="tag tt-code" text-anchor="start">07 · YOUR CODE</text>
+<text x="1292" y="334" class="h" text-anchor="start">Run effects</text>
+<text x="1292" y="358" class="b" text-anchor="start">useEffect: fetch data,</text>
+<text x="1292" y="376" class="b" text-anchor="start">subscribe, log events</text>
+<text x="1292" y="394" class="b" text-anchor="start">Clean up on unmount</text>
+<line class="div" x1="1292" y1="410" x2="1440" y2="410"/>
+<text x="1292" y="432" class="an" text-anchor="start">≈ agent: tool calls</text>
+<path class="ln" d="M1458,360.0 H1479" marker-end="url(#a)"/>
+<rect class="c-human" x="1482" y="270" width="180" height="180" rx="14" filter="url(#sh)"/>
+<rect class="t-human" x="1496" y="284" width="85" height="22" rx="11"/>
+<text x="1505" y="299" class="tag tt-human" text-anchor="start">08 · USER</text>
+<text x="1498" y="334" class="h" text-anchor="start">User sees it</text>
+<text x="1498" y="358" class="b" text-anchor="start">Loading, error, or data</text>
+<text x="1498" y="376" class="b" text-anchor="start">Clicks again, types,</text>
+<text x="1498" y="394" class="b" text-anchor="start">or leaves</text>
+<line class="div" x1="1498" y1="410" x2="1646" y2="410"/>
+<text x="1498" y="432" class="an" text-anchor="start">≈ agent: human review</text>
+<path class="ln" d="M1366,452 V486 H336 V456" marker-end="url(#a)"/>
+<text x="851.0" y="502" class="lbl" text-anchor="middle">fetch resolves: set state again</text>
+<path class="ln-h" d="M1572,452 V524 H130 V456" marker-end="url(#ah)"/>
+<text x="851.0" y="540" class="lbl lh" text-anchor="middle">next click or keystroke</text>
+<text x="40" y="580" class="sec" text-anchor="start">UNDER EVERY STEP</text>
+<rect class="c-plat" x="40" y="590" width="1622" height="128" rx="16"/>
+<rect class="c-platc" x="56.0" y="606" width="385.5" height="96" rx="12"/>
+<text x="72.0" y="630" class="h13" text-anchor="start">State store</text>
+<text x="72.0" y="650" class="b11" text-anchor="start">One source of truth: useState, context, Zustand.</text>
+<text x="72.0" y="666" class="b11" text-anchor="start">Actions are logged; DevTools can replay them.</text>
+<text x="72.0" y="690" class="an" text-anchor="start">≈ agent: durable state</text>
+<rect class="c-platc" x="457.5" y="606" width="385.5" height="96" rx="12"/>
+<text x="473.5" y="630" class="h13" text-anchor="start">DevTools and error tracking</text>
+<text x="473.5" y="650" class="b11" text-anchor="start">React DevTools Profiler and Sentry show which</text>
+<text x="473.5" y="666" class="b11" text-anchor="start">component rendered, how long, and why it failed.</text>
+<text x="473.5" y="690" class="an" text-anchor="start">≈ agent: traces and audit log</text>
+<rect class="c-platc" x="859.0" y="606" width="385.5" height="96" rx="12"/>
+<text x="875.0" y="630" class="h13" text-anchor="start">Performance budgets</text>
+<text x="875.0" y="650" class="b11" text-anchor="start">Frame time, bundle size, Web Vitals (LCP, INP).</text>
+<text x="875.0" y="666" class="b11" text-anchor="start">memo and Suspense keep renders cheap.</text>
+<text x="875.0" y="690" class="an" text-anchor="start">≈ agent: limits and cost</text>
+<rect class="c-platc" x="1260.5" y="606" width="385.5" height="96" rx="12"/>
+<text x="1276.5" y="630" class="h13" text-anchor="start">Feature flags and config</text>
+<text x="1276.5" y="650" class="b11" text-anchor="start">Turn features on per user or region.</text>
+<text x="1276.5" y="666" class="b11" text-anchor="start">Change behavior by config, not a redeploy.</text>
+<text x="1276.5" y="690" class="an" text-anchor="start">≈ agent: model router</text>
+<text x="40" y="748" class="sec" text-anchor="start">GETTING BETTER OVER TIME  ·  ≈ agent: real runs, evals, CI gate, A/B test. Same loop, different kind of test.</text>
+<rect class="c-q" x="40" y="760" width="360" height="58" rx="12"/>
+<text x="56" y="784" class="h13" text-anchor="start">Real sessions</text>
+<text x="56" y="803" class="b11" text-anchor="start">Sentry errors and Web Vitals from real users</text>
+<path class="ln-q" d="M404,789 H444" marker-end="url(#aq)"/>
+<rect class="c-q" x="448" y="760" width="360" height="58" rx="12"/>
+<text x="464" y="784" class="h13" text-anchor="start">Test suite</text>
+<text x="464" y="803" class="b11" text-anchor="start">Vitest + Testing Library; Playwright end to end</text>
+<path class="ln-q" d="M812,789 H852" marker-end="url(#aq)"/>
+<rect class="c-q" x="856" y="760" width="360" height="58" rx="12"/>
+<text x="872" y="784" class="h13" text-anchor="start">CI gate</text>
+<text x="872" y="803" class="b11" text-anchor="start">Every PR must pass tests, lint, and types</text>
+<path class="ln-q" d="M1220,789 H1260" marker-end="url(#aq)"/>
+<rect class="c-q" x="1264" y="760" width="360" height="58" rx="12"/>
+<text x="1280" y="784" class="h13" text-anchor="start">A/B test</text>
+<text x="1280" y="803" class="b11" text-anchor="start">A feature flag splits users; compare conversion</text>
+<path class="ln-q" d="M1444.0,820 V846 H220.0 V824" marker-end="url(#aq)"/>
+<text x="832.0" y="842" class="lbl lq" text-anchor="middle">what broke for users becomes the next test</text>
+<text x="40" y="904" class="sec" text-anchor="start">KEY</text>
+<rect class="t-code" x="90" y="891" width="26" height="16" rx="8"/>
+<text x="124" y="904" class="b" text-anchor="start">Your code</text>
+<rect class="t-llm" x="226" y="891" width="26" height="16" rx="8"/>
+<text x="260" y="904" class="b" text-anchor="start">React runtime</text>
+<rect class="t-human" x="390" y="891" width="26" height="16" rx="8"/>
+<text x="424" y="904" class="b" text-anchor="start">The user</text>
+<rect class="t-guard" x="519" y="891" width="26" height="16" rx="8"/>
+<text x="553" y="904" class="b" text-anchor="start">Guardrail</text>
+<rect class="t-plat" x="655" y="891" width="26" height="16" rx="8"/>
+<text x="689" y="904" class="b" text-anchor="start">Browser and tooling</text>
+<text x="870" y="904" class="an" text-anchor="start">Loops must settle: an effect that sets state on every run never stops. The dependency array is the limit.</text>
+</svg>

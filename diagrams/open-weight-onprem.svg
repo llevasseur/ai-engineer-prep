@@ -1,0 +1,515 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1418" width="1820" height="1418" role="img" aria-labelledby="ttl dsc" style="--f:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif">
+<title id="ttl">Open-weight models on-prem: what to run and how to run it</title>
+<desc id="dsc">Four tiers of current open-weight models with size, license and origin. A five-layer on-prem stack from hardware to agent apps. Memory needed per model size. Five deployment patterns, a model intake pipeline, and enterprise watch-outs.</desc>
+<style>
+.bg{fill:#ffffff}
+.title{font:700 26px var(--f);fill:#0f172a}
+.sub{font:400 14px var(--f);fill:#475569}
+.sec{font:700 11px var(--f);letter-spacing:.12em;fill:#64748b}
+.h{font:600 15px var(--f);fill:#0f172a}
+.h13{font:600 13px var(--f);fill:#0f172a}
+.svc{font:600 11.5px var(--f);fill:#0f172a}
+.svc2{font:400 10.5px var(--f);fill:#64748b}
+.b{font:400 12px var(--f);fill:#334155}
+.b11{font:400 11.5px var(--f);fill:#475569}
+.an{font:italic 400 11.5px var(--f);fill:#64748b}
+.mono{font:500 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#5b21b6}
+.lbl{font:500 11px var(--f);fill:#475569}
+.tag{font:700 10px var(--f);letter-spacing:.06em}
+.div{stroke:#e2e8f0;stroke-width:1}
+.card{fill:#ffffff;stroke:#e2e8f0;stroke-width:1}
+.panel{fill:#f8fafc;stroke:#e2e8f0;stroke-width:1}
+.chip{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1}
+.chipt{font:500 11px var(--f);fill:#0f172a}
+.ink{fill:#0f172a}
+.inv{fill:#ffffff}
+.ln{fill:none;stroke:#94a3b8;stroke-width:1.5}
+.m{fill:#94a3b8}
+.t-code{fill:#e2e8f0}.tt-code{fill:#334155}
+.t-llm{fill:#ede9fe}.tt-llm{fill:#5b21b6}
+.t-human{fill:#fef3c7}.tt-human{fill:#92400e}
+.t-guard{fill:#ffe4e6}.tt-guard{fill:#9f1239}
+.t-plat{fill:#ccfbf1}.tt-plat{fill:#115e59}
+.t-blue{fill:#dbeafe}.tt-blue{fill:#1e40af}
+.t-green{fill:#dcfce7}.tt-green{fill:#166534}
+.t-amber{fill:#fef3c7}.tt-amber{fill:#92400e}
+.t-red{fill:#ffe4e6}.tt-red{fill:#9f1239}
+.t-gray{fill:#f1f5f9}.tt-gray{fill:#334155}
+.t-violet{fill:#ede9fe}.tt-violet{fill:#5b21b6}
+.awsk{fill:#232f3e}
+
+.t-us{fill:#dbeafe}.tt-us{fill:#1e40af}
+.t-eu{fill:#dcfce7}.tt-eu{fill:#166534}
+.t-cn{fill:#ffe4e6}.tt-cn{fill:#9f1239}
+.lay{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.bartrack{fill:#f1f5f9}
+@media (prefers-color-scheme: dark){
+.t-us{fill:#1e3a8a}.tt-us{fill:#bfdbfe}
+.t-eu{fill:#14532d}.tt-eu{fill:#bbf7d0}
+.t-cn{fill:#4c0519}.tt-cn{fill:#fecdd3}
+.lay{fill:#111827;stroke:#334155}
+.bartrack{fill:#1e293b}
+}
+
+@media (prefers-color-scheme: dark){
+.bg{fill:#0b1020}
+.title,.h,.h13,.svc,.chipt{fill:#f1f5f9}
+.sub,.b11,.lbl,.svc2{fill:#94a3b8}
+.b{fill:#cbd5e1}.an{fill:#94a3b8}.sec{fill:#94a3b8}
+.mono{fill:#c4b5fd}
+.div{stroke:#1e293b}
+.card{fill:#111827;stroke:#1f2937}
+.panel{fill:#0f172a;stroke:#1e293b}
+.chip{fill:#1e293b;stroke:#334155}
+.ink{fill:#f1f5f9}
+.inv{fill:#0b1020}
+.ln{stroke:#64748b}.m{fill:#64748b}
+.t-code{fill:#1e293b}.tt-code{fill:#cbd5e1}
+.t-llm{fill:#2e1f66}.tt-llm{fill:#ddd6fe}
+.t-human{fill:#3d2a05}.tt-human{fill:#fde68a}
+.t-guard{fill:#4c0519}.tt-guard{fill:#fecdd3}
+.t-plat{fill:#134e4a}.tt-plat{fill:#99f6e4}
+.t-blue{fill:#1e3a8a}.tt-blue{fill:#bfdbfe}
+.t-green{fill:#14532d}.tt-green{fill:#bbf7d0}
+.t-amber{fill:#3d2a05}.tt-amber{fill:#fde68a}
+.t-red{fill:#4c0519}.tt-red{fill:#fecdd3}
+.t-gray{fill:#1e293b}.tt-gray{fill:#cbd5e1}
+.t-violet{fill:#2e1f66}.tt-violet{fill:#ddd6fe}
+.awsk{fill:#f1f5f9}
+}
+</style>
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".07"/></filter><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m"/></marker></defs>
+<rect class="bg" width="1820" height="1418"/>
+<text x="40" y="52" class="title" text-anchor="start">Open-weight models on-prem: what to run, and how to run it</text>
+<text x="40" y="80" class="sub" text-anchor="start">Weights you download and run on your own hardware. Data stays in your network, the bill is GPUs instead of tokens, and your agent code barely changes: every stack below serves an OpenAI-compatible API.</text>
+<text x="40" y="112" class="sec" text-anchor="start">THE MODEL SHELF  ·  checked 2026-12-02, releases move monthly</text>
+<rect class="card" x="40.0" y="124" width="423.0" height="464" rx="16" filter="url(#sh)"/>
+<text x="58.0" y="152" class="h13" text-anchor="start">FRONTIER-SCALE MoE</text>
+<text x="58.0" y="170" class="an" text-anchor="start">needs a multi-GPU server or a cluster</text>
+<line class="div" x1="56.0" y1="534" x2="447.0" y2="534"/>
+<text x="58.0" y="554" class="tag tt-violet" text-anchor="start">PICK WHEN</text>
+<text x="130.0" y="554" class="b11" text-anchor="start">you need the best open quality</text>
+<rect x="56.0" y="184" width="32" height="32" rx="7.7" fill="#4d6bfe"/>
+<text x="72.0" y="204.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">DS</text>
+<text x="98.0" y="198" class="svc" text-anchor="start">DeepSeek V4-Pro</text>
+<text x="98.0" y="213" class="svc2" text-anchor="start">1.6T total · 49B active</text>
+<rect class="t-cn" x="420.2" y="190" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="202.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-green" x="381.0" y="190" width="33.2" height="18" rx="9.0"/>
+<text x="397.6" y="202.6" class="tag tt-green" text-anchor="middle">MIT</text>
+<line class="div" x1="56.0" y1="222" x2="447.0" y2="222"/>
+<rect x="56.0" y="228" width="32" height="32" rx="7.7" fill="#111827" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1"/>
+<text x="72.0" y="248.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">K</text>
+<text x="98.0" y="242" class="svc" text-anchor="start">Kimi K3.1 Pro</text>
+<text x="98.0" y="257" class="svc2" text-anchor="start">2.8T · 104B active</text>
+<rect class="t-cn" x="420.2" y="234" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="246.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-amber" x="361.79999999999995" y="234" width="52.4" height="18" rx="9.0"/>
+<text x="388.0" y="246.6" class="tag tt-amber" text-anchor="middle">CUSTOM</text>
+<line class="div" x1="56.0" y1="266" x2="447.0" y2="266"/>
+<rect x="56.0" y="272" width="32" height="32" rx="7.7" fill="#615ced"/>
+<text x="72.0" y="292.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">Q</text>
+<text x="98.0" y="286" class="svc" text-anchor="start">Qwen3.8-2.4T</text>
+<text x="98.0" y="301" class="svc2" text-anchor="start">2.4T · 95B active</text>
+<rect class="t-cn" x="420.2" y="278" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="290.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-amber" x="361.79999999999995" y="278" width="52.4" height="18" rx="9.0"/>
+<text x="388.0" y="290.6" class="tag tt-amber" text-anchor="middle">CUSTOM</text>
+<line class="div" x1="56.0" y1="310" x2="447.0" y2="310"/>
+<rect x="56.0" y="316" width="32" height="32" rx="7.7" fill="#2d5bff"/>
+<text x="72.0" y="336.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">Z</text>
+<text x="98.0" y="330" class="svc" text-anchor="start">GLM-5.3</text>
+<text x="98.0" y="345" class="svc2" text-anchor="start">≈753B · agentic coding</text>
+<rect class="t-cn" x="420.2" y="322" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="334.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-amber" x="361.79999999999995" y="322" width="52.4" height="18" rx="9.0"/>
+<text x="388.0" y="334.6" class="tag tt-amber" text-anchor="middle">CUSTOM</text>
+<line class="div" x1="56.0" y1="354" x2="447.0" y2="354"/>
+<rect x="56.0" y="360" width="32" height="32" rx="7.7" fill="#0866ff"/>
+<text x="72.0" y="380.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">∞</text>
+<text x="98.0" y="374" class="svc" text-anchor="start">Meta Muse Spark Open</text>
+<text x="98.0" y="389" class="svc2" text-anchor="start">816B · 42B active</text>
+<rect class="t-us" x="420.2" y="366" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="378.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-amber" x="361.79999999999995" y="366" width="52.4" height="18" rx="9.0"/>
+<text x="388.0" y="378.6" class="tag tt-amber" text-anchor="middle">CUSTOM</text>
+<line class="div" x1="56.0" y1="398" x2="447.0" y2="398"/>
+<rect x="56.0" y="404" width="32" height="32" rx="7.7" fill="#76b900"/>
+<text x="72.0" y="424.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">NV</text>
+<text x="98.0" y="418" class="svc" text-anchor="start">Nemotron 3 Ultra</text>
+<text x="98.0" y="433" class="svc2" text-anchor="start">550B · 55B active</text>
+<rect class="t-us" x="420.2" y="410" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="422.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-green" x="355.4" y="410" width="58.8" height="18" rx="9.0"/>
+<text x="384.8" y="422.6" class="tag tt-green" text-anchor="middle">OPENMDW</text>
+<line class="div" x1="56.0" y1="442" x2="447.0" y2="442"/>
+<rect x="56.0" y="448" width="32" height="32" rx="7.7" fill="#fa520f"/>
+<text x="72.0" y="468.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">M</text>
+<text x="98.0" y="462" class="svc" text-anchor="start">Mistral Large 3</text>
+<text x="98.0" y="477" class="svc2" text-anchor="start">675B · 41B active</text>
+<rect class="t-eu" x="420.2" y="454" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="466.6" class="tag tt-eu" text-anchor="middle">EU</text>
+<rect class="t-green" x="336.2" y="454" width="78.0" height="18" rx="9.0"/>
+<text x="375.2" y="466.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="56.0" y1="486" x2="447.0" y2="486"/>
+<rect x="56.0" y="492" width="32" height="32" rx="7.7" fill="#e2462f"/>
+<text x="72.0" y="512.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">MM</text>
+<text x="98.0" y="506" class="svc" text-anchor="start">MiniMax M3</text>
+<text x="98.0" y="521" class="svc2" text-anchor="start">≈428B · 23B active</text>
+<rect class="t-cn" x="420.2" y="498" width="26.8" height="18" rx="9.0"/>
+<text x="433.6" y="510.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-amber" x="361.79999999999995" y="498" width="52.4" height="18" rx="9.0"/>
+<text x="388.0" y="510.6" class="tag tt-amber" text-anchor="middle">CUSTOM</text>
+<rect class="card" x="479.0" y="124" width="423.0" height="464" rx="16" filter="url(#sh)"/>
+<text x="497.0" y="152" class="h13" text-anchor="start">MID-SIZE</text>
+<text x="497.0" y="170" class="an" text-anchor="start">fits on 1–2 data-center GPUs</text>
+<line class="div" x1="495.0" y1="534" x2="886.0" y2="534"/>
+<text x="497.0" y="554" class="tag tt-violet" text-anchor="start">PICK WHEN</text>
+<text x="569.0" y="554" class="b11" text-anchor="start">best value for an agent platform</text>
+<rect x="495.0" y="184" width="32" height="32" rx="7.7" fill="#0f172a" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1"/>
+<text x="511.0" y="203.7" text-anchor="middle" style="font:800 10.2px var(--f)" fill="#fff">oss</text>
+<text x="537.0" y="198" class="svc" text-anchor="start">gpt-oss-120b</text>
+<text x="537.0" y="213" class="svc2" text-anchor="start">117B · 5B active</text>
+<rect class="t-us" x="859.2" y="190" width="26.8" height="18" rx="9.0"/>
+<text x="872.6" y="202.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-green" x="775.2" y="190" width="78.0" height="18" rx="9.0"/>
+<text x="814.2" y="202.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="495.0" y1="222" x2="886.0" y2="222"/>
+<rect x="495.0" y="228" width="32" height="32" rx="7.7" fill="#76b900"/>
+<text x="511.0" y="248.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">NV</text>
+<text x="537.0" y="242" class="svc" text-anchor="start">Nemotron 3 Super</text>
+<text x="537.0" y="257" class="svc2" text-anchor="start">120B · 12B active</text>
+<rect class="t-us" x="859.2" y="234" width="26.8" height="18" rx="9.0"/>
+<text x="872.6" y="246.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-amber" x="800.8000000000001" y="234" width="52.4" height="18" rx="9.0"/>
+<text x="827.0" y="246.6" class="tag tt-amber" text-anchor="middle">CUSTOM</text>
+<line class="div" x1="495.0" y1="266" x2="886.0" y2="266"/>
+<rect x="495.0" y="272" width="32" height="32" rx="7.7" fill="#fa520f"/>
+<text x="511.0" y="292.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">M</text>
+<text x="537.0" y="286" class="svc" text-anchor="start">Devstral 2</text>
+<text x="537.0" y="301" class="svc2" text-anchor="start">123B dense · coding</text>
+<rect class="t-eu" x="859.2" y="278" width="26.8" height="18" rx="9.0"/>
+<text x="872.6" y="290.6" class="tag tt-eu" text-anchor="middle">EU</text>
+<rect class="t-green" x="762.4000000000001" y="278" width="90.8" height="18" rx="9.0"/>
+<text x="807.8" y="290.6" class="tag tt-green" text-anchor="middle">MODIFIED MIT</text>
+<line class="div" x1="495.0" y1="310" x2="886.0" y2="310"/>
+<rect x="495.0" y="316" width="32" height="32" rx="7.7" fill="#615ced"/>
+<text x="511.0" y="336.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">Q</text>
+<text x="537.0" y="330" class="svc" text-anchor="start">Qwen3.6-35B-A3B</text>
+<text x="537.0" y="345" class="svc2" text-anchor="start">35B · 3B active</text>
+<rect class="t-cn" x="859.2" y="322" width="26.8" height="18" rx="9.0"/>
+<text x="872.6" y="334.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-green" x="775.2" y="322" width="78.0" height="18" rx="9.0"/>
+<text x="814.2" y="334.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="495.0" y1="354" x2="886.0" y2="354"/>
+<rect x="495.0" y="360" width="32" height="32" rx="7.7" fill="#ffffff" stroke="#dadce0"/>
+<g transform="translate(500.8,365.8) scale(0.8533)"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="#4285f4"/><path d="M12 1 L14.5 9.5 L12 12 Z" fill="#ea4335"/><path d="M23 12 L14.5 14.5 L12 12 Z" fill="#fbbc04"/><path d="M12 23 L9.5 14.5 L12 12 Z" fill="#34a853"/></g>
+<text x="537.0" y="374" class="svc" text-anchor="start">Gemma 4 31B</text>
+<text x="537.0" y="389" class="svc2" text-anchor="start">31B dense · vision</text>
+<rect class="t-us" x="859.2" y="366" width="26.8" height="18" rx="9.0"/>
+<text x="872.6" y="378.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-green" x="775.2" y="366" width="78.0" height="18" rx="9.0"/>
+<text x="814.2" y="378.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<rect class="card" x="918.0" y="124" width="423.0" height="464" rx="16" filter="url(#sh)"/>
+<text x="936.0" y="152" class="h13" text-anchor="start">SMALL AND EDGE</text>
+<text x="936.0" y="170" class="an" text-anchor="start">laptop, workstation, one card</text>
+<line class="div" x1="934.0" y1="534" x2="1325.0" y2="534"/>
+<text x="936.0" y="554" class="tag tt-violet" text-anchor="start">PICK WHEN</text>
+<text x="1008.0" y="554" class="b11" text-anchor="start">high volume: classify, extract, route</text>
+<rect x="934.0" y="184" width="32" height="32" rx="7.7" fill="#ffffff" stroke="#dadce0"/>
+<g transform="translate(939.8,189.8) scale(0.8533)"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="#4285f4"/><path d="M12 1 L14.5 9.5 L12 12 Z" fill="#ea4335"/><path d="M23 12 L14.5 14.5 L12 12 Z" fill="#fbbc04"/><path d="M12 23 L9.5 14.5 L12 12 Z" fill="#34a853"/></g>
+<text x="976.0" y="198" class="svc" text-anchor="start">Gemma 4 E4B / 12B</text>
+<text x="976.0" y="213" class="svc2" text-anchor="start">≈4–12B · on-device</text>
+<rect class="t-us" x="1298.2" y="190" width="26.8" height="18" rx="9.0"/>
+<text x="1311.6" y="202.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-green" x="1214.2" y="190" width="78.0" height="18" rx="9.0"/>
+<text x="1253.2" y="202.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="934.0" y1="222" x2="1325.0" y2="222"/>
+<rect x="934.0" y="228" width="32" height="32" rx="7.7" fill="#fa520f"/>
+<text x="950.0" y="248.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">M</text>
+<text x="976.0" y="242" class="svc" text-anchor="start">Ministral 3</text>
+<text x="976.0" y="257" class="svc2" text-anchor="start">3B / 8B / 14B</text>
+<rect class="t-eu" x="1298.2" y="234" width="26.8" height="18" rx="9.0"/>
+<text x="1311.6" y="246.6" class="tag tt-eu" text-anchor="middle">EU</text>
+<rect class="t-green" x="1214.2" y="234" width="78.0" height="18" rx="9.0"/>
+<text x="1253.2" y="246.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="934.0" y1="266" x2="1325.0" y2="266"/>
+<rect x="934.0" y="272" width="32" height="32" rx="7.7" fill="#0f62fe"/>
+<text x="950.0" y="291.7" text-anchor="middle" style="font:800 10.2px var(--f)" fill="#fff">IBM</text>
+<text x="976.0" y="286" class="svc" text-anchor="start">Granite 4.1</text>
+<text x="976.0" y="301" class="svc2" text-anchor="start">8B and smaller</text>
+<rect class="t-us" x="1298.2" y="278" width="26.8" height="18" rx="9.0"/>
+<text x="1311.6" y="290.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-green" x="1214.2" y="278" width="78.0" height="18" rx="9.0"/>
+<text x="1253.2" y="290.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="934.0" y1="310" x2="1325.0" y2="310"/>
+<rect x="934.0" y="316" width="32" height="32" rx="7.7" fill="#615ced"/>
+<text x="950.0" y="336.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">Q</text>
+<text x="976.0" y="330" class="svc" text-anchor="start">Qwen small models</text>
+<text x="976.0" y="345" class="svc2" text-anchor="start">0.6B–14B</text>
+<rect class="t-cn" x="1298.2" y="322" width="26.8" height="18" rx="9.0"/>
+<text x="1311.6" y="334.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-green" x="1214.2" y="322" width="78.0" height="18" rx="9.0"/>
+<text x="1253.2" y="334.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="934.0" y1="354" x2="1325.0" y2="354"/>
+<rect x="934.0" y="360" width="32" height="32" rx="7.7" fill="#0f172a" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1"/>
+<text x="950.0" y="379.7" text-anchor="middle" style="font:800 10.2px var(--f)" fill="#fff">oss</text>
+<text x="976.0" y="374" class="svc" text-anchor="start">gpt-oss-20b</text>
+<text x="976.0" y="389" class="svc2" text-anchor="start">21B · 3.6B active</text>
+<rect class="t-us" x="1298.2" y="366" width="26.8" height="18" rx="9.0"/>
+<text x="1311.6" y="378.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-green" x="1214.2" y="366" width="78.0" height="18" rx="9.0"/>
+<text x="1253.2" y="378.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<rect class="card" x="1357.0" y="124" width="423.0" height="464" rx="16" filter="url(#sh)"/>
+<text x="1375.0" y="152" class="h13" text-anchor="start">SPECIALISTS</text>
+<text x="1375.0" y="170" class="an" text-anchor="start">coding agents and retrieval</text>
+<line class="div" x1="1373.0" y1="534" x2="1764.0" y2="534"/>
+<text x="1375.0" y="554" class="tag tt-violet" text-anchor="start">PICK WHEN</text>
+<text x="1447.0" y="554" class="b11" text-anchor="start">code agents; embeddings for RAG</text>
+<rect x="1373.0" y="184" width="32" height="32" rx="7.7" fill="#615ced"/>
+<text x="1389.0" y="204.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">Q</text>
+<text x="1415.0" y="198" class="svc" text-anchor="start">Qwen3-Coder-Next</text>
+<text x="1415.0" y="213" class="svc2" text-anchor="start">coding agent model</text>
+<rect class="t-cn" x="1737.2" y="190" width="26.8" height="18" rx="9.0"/>
+<text x="1750.6" y="202.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-green" x="1653.2" y="190" width="78.0" height="18" rx="9.0"/>
+<text x="1692.2" y="202.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="1373.0" y1="222" x2="1764.0" y2="222"/>
+<rect x="1373.0" y="228" width="32" height="32" rx="7.7" fill="#fa520f"/>
+<text x="1389.0" y="248.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">M</text>
+<text x="1415.0" y="242" class="svc" text-anchor="start">Devstral Small 2</text>
+<text x="1415.0" y="257" class="svc2" text-anchor="start">24B · coding</text>
+<rect class="t-eu" x="1737.2" y="234" width="26.8" height="18" rx="9.0"/>
+<text x="1750.6" y="246.6" class="tag tt-eu" text-anchor="middle">EU</text>
+<rect class="t-green" x="1653.2" y="234" width="78.0" height="18" rx="9.0"/>
+<text x="1692.2" y="246.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="1373.0" y1="266" x2="1764.0" y2="266"/>
+<rect x="1373.0" y="272" width="32" height="32" rx="7.7" fill="#18181b" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1"/>
+<text x="1389.0" y="292.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">p</text>
+<text x="1415.0" y="286" class="svc" text-anchor="start">poolside Laguna XS.2</text>
+<text x="1415.0" y="301" class="svc2" text-anchor="start">33B · 3B active · coding</text>
+<rect class="t-us" x="1737.2" y="278" width="26.8" height="18" rx="9.0"/>
+<text x="1750.6" y="290.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-amber" x="1685.2" y="278" width="46.0" height="18" rx="9.0"/>
+<text x="1708.2" y="290.6" class="tag tt-amber" text-anchor="middle">CHECK</text>
+<line class="div" x1="1373.0" y1="310" x2="1764.0" y2="310"/>
+<rect x="1373.0" y="316" width="32" height="32" rx="7.7" fill="#615ced"/>
+<text x="1389.0" y="336.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">Q</text>
+<text x="1415.0" y="330" class="svc" text-anchor="start">Qwen3-Embedding + Reranker</text>
+<text x="1415.0" y="345" class="svc2" text-anchor="start">0.6B / 4B / 8B · RAG</text>
+<rect class="t-cn" x="1737.2" y="322" width="26.8" height="18" rx="9.0"/>
+<text x="1750.6" y="334.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-green" x="1653.2" y="322" width="78.0" height="18" rx="9.0"/>
+<text x="1692.2" y="334.6" class="tag tt-green" text-anchor="middle">APACHE 2.0</text>
+<line class="div" x1="1373.0" y1="354" x2="1764.0" y2="354"/>
+<rect x="1373.0" y="360" width="32" height="32" rx="7.7" fill="#1f6feb"/>
+<text x="1389.0" y="380.8" text-anchor="middle" style="font:800 13.4px var(--f)" fill="#fff">B</text>
+<text x="1415.0" y="374" class="svc" text-anchor="start">BGE-M3 + bge-reranker</text>
+<text x="1415.0" y="389" class="svc2" text-anchor="start">embeddings · RAG</text>
+<rect class="t-cn" x="1737.2" y="366" width="26.8" height="18" rx="9.0"/>
+<text x="1750.6" y="378.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<rect class="t-green" x="1698.0" y="366" width="33.2" height="18" rx="9.0"/>
+<text x="1714.6" y="378.6" class="tag tt-green" text-anchor="middle">MIT</text>
+<text x="40" y="632" class="sec" text-anchor="start">THE ON-PREM STACK  ·  read bottom to top</text>
+<rect class="lay" x="40" y="646" width="1090" height="66" rx="12"/>
+<rect x="40" y="646" width="6" height="66" rx="3" fill="#7c3aed"/>
+<rect x="60" y="661" width="36" height="36" rx="9.0" fill="#7c3aed"/>
+<g transform="translate(67.9,668.9) scale(0.8400)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 H19.5 V19.5 H4.5 Z"/><path d="M12 4 V8"/><path d="M12 3.5 m-1 0 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0"/><path d="M9 13 V14.5"/><path d="M15 13 V14.5"/><path d="M2 12.5 V15.5"/><path d="M22 12.5 V15.5"/></g>
+<text x="110" y="674" class="h13" text-anchor="start">Agent apps</text>
+<text x="110" y="692" class="b11" text-anchor="start">the SDLC agent workflow, IDE assistants, RAG chat</text>
+<text x="110" y="706" class="an" text-anchor="start">≈ your services</text>
+<rect class="chip" x="560" y="667" width="143.39999999999998" height="24" rx="12"/>
+<text x="631.7" y="683" class="chipt" text-anchor="middle">Agent SDK of choice</text>
+<rect class="chip" x="709.4" y="667" width="77.4" height="24" rx="12"/>
+<text x="748.1" y="683" class="chipt" text-anchor="middle">MCP tools</text>
+<rect class="chip" x="792.8" y="667" width="196.2" height="24" rx="12"/>
+<text x="890.9" y="683" class="chipt" text-anchor="middle">Continue / Cline in the IDE</text>
+<rect class="lay" x="40" y="720" width="1090" height="66" rx="12"/>
+<rect x="40" y="720" width="6" height="66" rx="3" fill="#0d9488"/>
+<rect x="60" y="735" width="36" height="36" rx="9.0" fill="#0d9488"/>
+<g transform="translate(67.9,742.9) scale(0.8400)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 H9"/><path d="M9 12 L15 5.5 H21"/><path d="M9 12 L15 18.5 H21"/><path d="M18.5 3 L21 5.5 L18.5 8"/><path d="M18.5 16 L21 18.5 L18.5 21"/></g>
+<text x="110" y="748" class="h13" text-anchor="start">AI gateway</text>
+<text x="110" y="766" class="b11" text-anchor="start">one OpenAI-compatible URL: routing, quotas, keys, audit log, fallback</text>
+<text x="110" y="780" class="an" text-anchor="start">≈ an API gateway</text>
+<rect class="chip" x="560" y="741" width="64.19999999999999" height="24" rx="12"/>
+<text x="592.1" y="757" class="chipt" text-anchor="middle">LiteLLM</text>
+<rect class="chip" x="630.2" y="741" width="117.0" height="24" rx="12"/>
+<text x="688.7" y="757" class="chipt" text-anchor="middle">Kong AI Gateway</text>
+<rect class="chip" x="753.2" y="741" width="209.39999999999998" height="24" rx="12"/>
+<text x="857.9000000000001" y="757" class="chipt" text-anchor="middle">cloud fallback for hard tasks</text>
+<rect class="lay" x="40" y="794" width="1090" height="66" rx="12"/>
+<rect x="40" y="794" width="6" height="66" rx="3" fill="#2563eb"/>
+<rect x="60" y="809" width="36" height="36" rx="9.0" fill="#2563eb"/>
+<g transform="translate(67.9,816.9) scale(0.8400)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 L20.5 7.4 V16.6 L12 21.2 L3.5 16.6 V7.4 Z"/><path d="M3.5 7.4 L12 12 L20.5 7.4"/><path d="M12 12 V21.2"/></g>
+<text x="110" y="822" class="h13" text-anchor="start">Platform</text>
+<text x="110" y="840" class="b11" text-anchor="start">schedule GPUs, autoscale, roll out new model versions</text>
+<text x="110" y="854" class="an" text-anchor="start">≈ Kubernetes for any app</text>
+<rect class="chip" x="560" y="815" width="57.599999999999994" height="24" rx="12"/>
+<text x="588.8" y="831" class="chipt" text-anchor="middle">KServe</text>
+<rect class="chip" x="623.6" y="815" width="51.0" height="24" rx="12"/>
+<text x="649.1" y="831" class="chipt" text-anchor="middle">llm-d</text>
+<rect class="chip" x="680.6" y="815" width="103.8" height="24" rx="12"/>
+<text x="732.5" y="831" class="chipt" text-anchor="middle">NVIDIA Dynamo</text>
+<rect class="chip" x="790.4" y="815" width="150.0" height="24" rx="12"/>
+<text x="865.4" y="831" class="chipt" text-anchor="middle">Red Hat OpenShift AI</text>
+<rect class="chip" x="946.4" y="815" width="150.0" height="24" rx="12"/>
+<text x="1021.4" y="831" class="chipt" text-anchor="middle">NVIDIA AI Enterprise</text>
+<rect class="lay" x="40" y="868" width="1090" height="66" rx="12"/>
+<rect x="40" y="868" width="6" height="66" rx="3" fill="#0f172a"/>
+<rect x="60" y="883" width="36" height="36" rx="9.0" fill="#0f172a" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(67.9,890.9) scale(0.8400)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5 H20.5 V10 H3.5 Z"/><path d="M3.5 14 H20.5 V20.5 H3.5 Z"/><path d="M7 6.8 H7.1"/><path d="M7 17.2 H7.1"/></g>
+<text x="110" y="896" class="h13" text-anchor="start">Serving engine</text>
+<text x="110" y="914" class="b11" text-anchor="start">loads weights, batches requests, streams tokens</text>
+<text x="110" y="928" class="an" text-anchor="start">≈ an app server</text>
+<rect class="chip" x="560" y="889" width="44.4" height="24" rx="12"/>
+<text x="582.2" y="905" class="chipt" text-anchor="middle">vLLM</text>
+<rect class="chip" x="610.4" y="889" width="57.599999999999994" height="24" rx="12"/>
+<text x="639.1999999999999" y="905" class="chipt" text-anchor="middle">SGLang</text>
+<rect class="chip" x="674.0" y="889" width="136.8" height="24" rx="12"/>
+<text x="742.4" y="905" class="chipt" text-anchor="middle">TensorRT-LLM / NIM</text>
+<rect class="chip" x="816.8" y="889" width="77.4" height="24" rx="12"/>
+<text x="855.5" y="905" class="chipt" text-anchor="middle">llama.cpp</text>
+<rect class="chip" x="900.1999999999999" y="889" width="57.599999999999994" height="24" rx="12"/>
+<text x="928.9999999999999" y="905" class="chipt" text-anchor="middle">Ollama</text>
+<rect class="chip" x="963.8" y="889" width="77.4" height="24" rx="12"/>
+<text x="1002.5" y="905" class="chipt" text-anchor="middle">LM Studio</text>
+<rect class="chip" x="1047.2" y="889" width="37.8" height="24" rx="12"/>
+<text x="1066.1000000000001" y="905" class="chipt" text-anchor="middle">MLX</text>
+<rect class="lay" x="40" y="942" width="1090" height="66" rx="12"/>
+<rect x="40" y="942" width="6" height="66" rx="3" fill="#475569"/>
+<rect x="60" y="957" width="36" height="36" rx="9.0" fill="#475569"/>
+<g transform="translate(67.9,964.9) scale(0.8400)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 H21 V17.5 H3 Z"/><path d="M7 17.5 V20.5"/><path d="M17 17.5 V20.5"/><path d="M12 12 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M3 3.5 V6.5"/></g>
+<text x="110" y="970" class="h13" text-anchor="start">Hardware</text>
+<text x="110" y="988" class="b11" text-anchor="start">memory decides which model fits; bandwidth decides speed</text>
+<text x="110" y="1002" class="an" text-anchor="start">≈ servers you buy or rent</text>
+<rect class="chip" x="560" y="963" width="156.6" height="24" rx="12"/>
+<text x="638.3" y="979" class="chipt" text-anchor="middle">8× H200 / B200 server</text>
+<rect class="chip" x="722.6" y="963" width="136.8" height="24" rx="12"/>
+<text x="791.0" y="979" class="chipt" text-anchor="middle">DGX Spark (128 GB)</text>
+<rect class="chip" x="865.4000000000001" y="963" width="143.39999999999998" height="24" rx="12"/>
+<text x="937.1000000000001" y="979" class="chipt" text-anchor="middle">Mac Studio (512 GB)</text>
+<text x="1154" y="632" class="sec" text-anchor="start">WILL IT FIT?  ·  memory for weights at 4-bit, plus room for context</text>
+<rect class="card" x="1154" y="646" width="626" height="362" rx="16"/>
+<text x="1174" y="680" class="h13" text-anchor="start">~20B</text>
+<text x="1760" y="680" class="h13" text-anchor="end">≈12 GB</text>
+<rect class="bartrack" x="1174" y="688" width="586" height="12" rx="6"/>
+<rect x="1174" y="688" width="201.0" height="12" rx="6" fill="#14b8a6"/>
+<text x="1174" y="718" class="b" text-anchor="start">laptop · RTX 5090</text>
+<text x="1760" y="718" class="svc2" text-anchor="end">gpt-oss-20b, Gemma 4 12B</text>
+<text x="1174" y="760" class="h13" text-anchor="start">~120B MoE</text>
+<text x="1760" y="760" class="h13" text-anchor="end">≈65 GB</text>
+<rect class="bartrack" x="1174" y="768" width="586" height="12" rx="6"/>
+<rect x="1174" y="768" width="337.7" height="12" rx="6" fill="#0ea5e9"/>
+<text x="1174" y="798" class="b" text-anchor="start">1× H100 · DGX Spark</text>
+<text x="1760" y="798" class="svc2" text-anchor="end">gpt-oss-120b, Nemotron Super</text>
+<text x="1174" y="840" class="h13" text-anchor="start">~700B MoE</text>
+<text x="1760" y="840" class="h13" text-anchor="end">≈400 GB</text>
+<rect class="bartrack" x="1174" y="848" width="586" height="12" rx="6"/>
+<rect x="1174" y="848" width="484.7" height="12" rx="6" fill="#6366f1"/>
+<text x="1174" y="878" class="b" text-anchor="start">8× H100 · Mac Studio 512 GB</text>
+<text x="1760" y="878" class="svc2" text-anchor="end">Mistral Large 3, GLM-5.3</text>
+<text x="1174" y="920" class="h13" text-anchor="start">1.6–2.8T MoE</text>
+<text x="1760" y="920" class="h13" text-anchor="end">0.8–1.4 TB</text>
+<rect class="bartrack" x="1174" y="928" width="586" height="12" rx="6"/>
+<rect x="1174" y="928" width="586.0" height="12" rx="6" fill="#a855f7"/>
+<text x="1174" y="958" class="b" text-anchor="start">8× B300 or multi-node</text>
+<text x="1760" y="958" class="svc2" text-anchor="end">DeepSeek V4-Pro, Kimi K3.1</text>
+<text x="1174" y="994" class="an" text-anchor="start">MoE: all weights must fit in memory; active params set the speed.</text>
+<text x="40" y="1054" class="sec" text-anchor="start">FIVE WAYS ENTERPRISES DEPLOY IT</text>
+<rect class="card" x="40.0" y="1066" width="336.8" height="112" rx="14" filter="url(#sh)"/>
+<rect x="56.0" y="1082" width="34" height="34" rx="9.0" fill="#475569"/>
+<g transform="translate(63.5,1089.5) scale(0.7933)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 H19 V15 H5 Z"/><path d="M2.5 18.5 H21.5 L19.5 15 H4.5 Z"/></g>
+<text x="102.0" y="1104" class="h13" text-anchor="start">Developer laptop</text>
+<text x="56.0" y="1136" class="b" text-anchor="start">Ollama or LM Studio + a small model</text>
+<text x="56.0" y="1154" class="an" text-anchor="start">Prototyping, offline work, private code</text>
+<rect class="card" x="390.8" y="1066" width="336.8" height="112" rx="14" filter="url(#sh)"/>
+<rect x="406.8" y="1082" width="34" height="34" rx="9.0" fill="#2563eb"/>
+<g transform="translate(414.3,1089.5) scale(0.7933)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5 H20.5 V10 H3.5 Z"/><path d="M3.5 14 H20.5 V20.5 H3.5 Z"/><path d="M7 6.8 H7.1"/><path d="M7 17.2 H7.1"/></g>
+<text x="452.8" y="1104" class="h13" text-anchor="start">Team GPU server</text>
+<text x="406.8" y="1136" class="b" text-anchor="start">vLLM + a mid-size model on 1–2 GPUs</text>
+<text x="406.8" y="1154" class="an" text-anchor="start">Internal coding assistant, RAG for one team</text>
+<rect class="card" x="741.6" y="1066" width="336.8" height="112" rx="14" filter="url(#sh)"/>
+<rect x="757.6" y="1082" width="34" height="34" rx="9.0" fill="#7c3aed"/>
+<g transform="translate(765.1,1089.5) scale(0.7933)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 L20.5 7.4 V16.6 L12 21.2 L3.5 16.6 V7.4 Z"/><path d="M3.5 7.4 L12 12 L20.5 7.4"/><path d="M12 12 V21.2"/></g>
+<text x="803.6" y="1104" class="h13" text-anchor="start">Private GPU cluster</text>
+<text x="757.6" y="1136" class="b" text-anchor="start">Kubernetes + llm-d / KServe, many models</text>
+<text x="757.6" y="1154" class="an" text-anchor="start">Shared platform for every team; quotas</text>
+<rect class="card" x="1092.4" y="1066" width="336.8" height="112" rx="14" filter="url(#sh)"/>
+<rect x="1108.4" y="1082" width="34" height="34" rx="9.0" fill="#e11d48"/>
+<g transform="translate(1115.9,1089.5) scale(0.7933)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0"/><path d="M5.6 5.6 L18.4 18.4"/></g>
+<text x="1154.4" y="1104" class="h13" text-anchor="start">Air-gapped</text>
+<text x="1108.4" y="1136" class="b" text-anchor="start">Mirrored, signed weights; no internet at all</text>
+<text x="1108.4" y="1154" class="an" text-anchor="start">Defense, banks, health, critical infra</text>
+<rect class="card" x="1443.2" y="1066" width="336.8" height="112" rx="14" filter="url(#sh)"/>
+<rect x="1459.2" y="1082" width="34" height="34" rx="9.0" fill="#0d9488"/>
+<g transform="translate(1466.7,1089.5) scale(0.7933)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 H9"/><path d="M9 12 L15 5.5 H21"/><path d="M9 12 L15 18.5 H21"/><path d="M18.5 3 L21 5.5 L18.5 8"/><path d="M18.5 16 L21 18.5 L18.5 21"/></g>
+<text x="1505.2" y="1104" class="h13" text-anchor="start">Hybrid</text>
+<text x="1459.2" y="1136" class="b" text-anchor="start">Gateway sends private or simple work local,</text>
+<text x="1459.2" y="1151" class="b" text-anchor="start">hard work to a cloud API</text>
+<text x="1459.2" y="1169" class="an" text-anchor="start">The most common real answer</text>
+<text x="40" y="1218" class="sec" text-anchor="start">MODEL INTAKE  ·  ≈ dependency review, for weights</text>
+<rect class="card" x="40.0" y="1230" width="163.33333333333334" height="104" rx="12"/>
+<rect x="54.0" y="1244" width="30" height="30" rx="8.0" fill="#0f766e"/>
+<g transform="translate(60.6,1250.6) scale(0.7000)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0"/><path d="M3 12 H21"/><path d="M12 3 C8 7.5 8 16.5 12 21"/><path d="M12 3 C16 7.5 16 16.5 12 21"/></g>
+<text x="94.0" y="1264" class="h13" text-anchor="start">Pull</text>
+<text x="54.0" y="1296" class="b11" text-anchor="start">from Hugging Face to</text>
+<text x="54.0" y="1311" class="b11" text-anchor="start">an internal mirror</text>
+<path class="ln" d="M205.33333333333334,1282 H222.33333333333334" marker-end="url(#a)"/>
+<rect class="card" x="225.33333333333334" y="1230" width="163.33333333333334" height="104" rx="12"/>
+<rect x="239.33333333333334" y="1244" width="30" height="30" rx="8.0" fill="#0f766e"/>
+<g transform="translate(245.9,1250.6) scale(0.7000)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 L19.5 5.5 V11 C19.5 16 16 19.8 12 21.5 C8 19.8 4.5 16 4.5 11 V5.5 Z"/><path d="M8.5 12 L11 14.5 L15.5 9.5"/></g>
+<text x="279.33333333333337" y="1264" class="h13" text-anchor="start">Scan</text>
+<text x="239.33333333333334" y="1296" class="b11" text-anchor="start">safetensors only;</text>
+<text x="239.33333333333334" y="1311" class="b11" text-anchor="start">verify signature</text>
+<path class="ln" d="M390.6666666666667,1282 H407.6666666666667" marker-end="url(#a)"/>
+<rect class="card" x="410.6666666666667" y="1230" width="163.33333333333334" height="104" rx="12"/>
+<rect x="424.6666666666667" y="1244" width="30" height="30" rx="8.0" fill="#0f766e"/>
+<g transform="translate(431.3,1250.6) scale(0.7000)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5 H14.5 L19 7 V21.5 H6 Z"/><path d="M14.5 2.5 V7 H19"/><path d="M9 12 H16"/><path d="M9 16 H16"/></g>
+<text x="464.6666666666667" y="1264" class="h13" text-anchor="start">License</text>
+<text x="424.6666666666667" y="1296" class="b11" text-anchor="start">legal reviews this</text>
+<text x="424.6666666666667" y="1311" class="b11" text-anchor="start">exact version</text>
+<path class="ln" d="M576.0,1282 H593.0" marker-end="url(#a)"/>
+<rect class="card" x="596.0" y="1230" width="163.33333333333334" height="104" rx="12"/>
+<rect x="610.0" y="1244" width="30" height="30" rx="8.0" fill="#0f766e"/>
+<g transform="translate(616.6,1250.6) scale(0.7000)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5 H21"/><path d="M5.5 20.5 V14"/><path d="M10.5 20.5 V10"/><path d="M15.5 20.5 V13"/><path d="M13.5 6 L15.8 8.3 L20.5 3.5"/></g>
+<text x="650.0" y="1264" class="h13" text-anchor="start">Evaluate</text>
+<text x="610.0" y="1296" class="b11" text-anchor="start">your eval suite, your</text>
+<text x="610.0" y="1311" class="b11" text-anchor="start">tasks</text>
+<path class="ln" d="M761.3333333333334,1282 H778.3333333333334" marker-end="url(#a)"/>
+<rect class="card" x="781.3333333333334" y="1230" width="163.33333333333334" height="104" rx="12"/>
+<rect x="795.3333333333334" y="1244" width="30" height="30" rx="8.0" fill="#0f766e"/>
+<g transform="translate(801.9,1250.6) scale(0.7000)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7 L12 3 L21 7 L12 11 Z"/><path d="M3 7 V17 L12 21 V11"/><path d="M21 7 V17 L12 21"/></g>
+<text x="835.3333333333334" y="1264" class="h13" text-anchor="start">Register</text>
+<text x="795.3333333333334" y="1296" class="b11" text-anchor="start">pin version in the</text>
+<text x="795.3333333333334" y="1311" class="b11" text-anchor="start">model registry</text>
+<path class="ln" d="M946.6666666666667,1282 H963.6666666666667" marker-end="url(#a)"/>
+<rect class="card" x="966.6666666666667" y="1230" width="163.33333333333334" height="104" rx="12"/>
+<rect x="980.6666666666667" y="1244" width="30" height="30" rx="8.0" fill="#0f766e"/>
+<g transform="translate(987.3,1250.6) scale(0.7000)" fill="none" stroke="#ffffff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 L20.5 7.4 V16.6 L12 21.2 L3.5 16.6 V7.4 Z"/><path d="M3.5 7.4 L12 12 L20.5 7.4"/><path d="M12 12 V21.2"/></g>
+<text x="1020.6666666666667" y="1264" class="h13" text-anchor="start">Serve</text>
+<text x="980.6666666666667" y="1296" class="b11" text-anchor="start">behind the gateway,</text>
+<text x="980.6666666666667" y="1311" class="b11" text-anchor="start">with audit</text>
+<text x="1154" y="1218" class="sec" text-anchor="start">WATCH-OUTS</text>
+<rect class="panel" x="1154" y="1230" width="626" height="104" rx="12"/>
+<text x="1170" y="1252" class="svc" text-anchor="start">License</text>
+<text x="1234" y="1252" class="b11" text-anchor="start">2026 flagships moved to custom terms (revenue caps, hosting carve-outs).</text>
+<text x="1170" y="1274" class="svc" text-anchor="start">Origin</text>
+<text x="1234" y="1274" class="b11" text-anchor="start">Many regulated buyers avoid CN models; US agencies had to remove DeepSeek.</text>
+<text x="1170" y="1296" class="svc" text-anchor="start">Quality</text>
+<text x="1234" y="1296" class="b11" text-anchor="start">Close to closed models on SWE-bench; still behind on long agent tasks.</text>
+<text x="1170" y="1318" class="svc" text-anchor="start">Ops</text>
+<text x="1234" y="1318" class="b11" text-anchor="start">You now own GPUs, upgrades, scaling and on-call.</text>
+<text x="40" y="1370" class="sec" text-anchor="start">KEY</text>
+<rect class="t-green" x="84" y="1357" width="116.4" height="18" rx="9.0"/>
+<text x="142.2" y="1369.6" class="tag tt-green" text-anchor="middle">APACHE 2.0 / MIT</text>
+<rect class="t-amber" x="208.4" y="1357" width="103.6" height="18" rx="9.0"/>
+<text x="260.2" y="1369.6" class="tag tt-amber" text-anchor="middle">CUSTOM LICENSE</text>
+<rect class="t-us" x="320.0" y="1357" width="26.8" height="18" rx="9.0"/>
+<text x="333.4" y="1369.6" class="tag tt-us" text-anchor="middle">US</text>
+<rect class="t-eu" x="354.8" y="1357" width="26.8" height="18" rx="9.0"/>
+<text x="368.2" y="1369.6" class="tag tt-eu" text-anchor="middle">EU</text>
+<rect class="t-cn" x="389.6" y="1357" width="26.8" height="18" rx="9.0"/>
+<text x="403.0" y="1369.6" class="tag tt-cn" text-anchor="middle">CN</text>
+<text x="432.40000000000003" y="1370" class="b11" text-anchor="start">Origin = where the developer is based. Developer marks are simplified, not official logos. Read the license file of the exact version before use.</text>
+<text x="40" y="1394" class="an" text-anchor="start">Say it: “Open weights trade a token bill for a GPU bill and an ops team. I'd put a gateway in front, start hybrid, and move work local where data rules or volume justify it.”</text>
+</svg>
